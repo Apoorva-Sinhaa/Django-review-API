@@ -1,30 +1,53 @@
+
+
 # Place Review REST API
 
-This project implements a REST API for users to review places (shops, restaurants, doctors, etc.)
+A backend-only REST API built using **Django** and **Django REST Framework** that enables users to submit and manage reviews for places such as shops, restaurants, and service providers.
 
+This project focuses on **API design and backend logic**. There is **no frontend**, and all endpoints are tested using **Postman**.
 
-## Assumptions
-- Authentication is out of scope; all APIs assume an authenticated user and accept `user_id` from the client.
-- A user can leave only one review per place; submitting another review updates the existing one.
-- Places are uniquely identified by name and address.
-- Review association prioritizes place name matching to align with task requirements.
+---
 
-## Setup Instructions
+## Features
 
-1. Install dependencies:
-   pip install -r requirements.txt
+* User registration
+* Add or update reviews for places
+* Automatic place creation when not already present
+* Average rating calculation for each place
+* Search places by name and minimum rating
+* Place details view with ordered reviews
+* User’s own review shown first when applicable
 
+---
 
-2. Run database migrations:
-   python manage.py migrate
+## Tech Stack
 
-3. Start the development server:
-   python manage.py runserver
-  
+* Python
+* Django
+* Django REST Framework
+* SQLite
+* Postman (for API testing)
+
+---
+
+## How to Run
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+---
+
 ## Data Population
-A `populate_data.py` script is included to generate sample users, places, and reviews.
-Run it via Django shell:
-python manage.py shell
-Then paste the script contents and execute.
+
+Includes a `populate_data.py` script to generate sample users, places, and reviews for testing.
+
+---
+
+
+
+
 
 
